@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mitheren</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="app">
+    <video id="video" class="hidden" autoplay playsinline></video>
+    <canvas id="overlay" class="hidden"></canvas>
+
+    <div id="cameraPlaceholder">
+      <div id="placeholderLogo">Mitheren</div>
+    </div>
+
+    <button id="settingsToggle" aria-label="Settings" aria-expanded="false">&#9881;</button>
+
+    <div id="controls" class="hidden">
+      <button id="startButton">Start</button>
+      <button id="roiToggleButton">Adjust ROIs</button>
+
+      <div class="dial-group">
+        <label>FPS</label>
+        <input type="range" id="fpsDial" min="0" max="100" value="50" />
+        <span id="fpsValue">50</span>
+      </div>
+
+      <div class="dial-group">
+        <label>Threshold</label>
+        <input type="range" id="thresholdDial" min="0" max="100" value="50" />
+        <span id="thresholdValue">50</span>
+      </div>
+
+      <div class="dial-group">
+        <label>Cooldown</label>
+        <input type="range" id="cooldownDial" min="0" max="100" value="50" />
+        <span id="cooldownValue">50</span>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>
