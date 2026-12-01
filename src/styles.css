@@ -14,6 +14,8 @@ body {
   position: relative;
   width: 100vw;
   height: 100vh;
+  /* dvh excludes the mobile browser's address/tool bars, which 100vh hides content under */
+  height: 100dvh;
   overflow: hidden;
   background: #000;
 }
@@ -31,8 +33,12 @@ body {
   inset: 0;
   width: 100%;
   height: 100%;
-  cursor: crosshair;
   z-index: 10;
+  touch-action: none;
+}
+
+#overlay.editing {
+  cursor: crosshair;
 }
 
 .hidden {
@@ -103,10 +109,15 @@ body {
 }
 
 #controls {
+  /* Anchored under the gear and capped to the visible screen, scrolling if it's
+     taller, so it never runs off the bottom (or top) of the view. */
   position: absolute;
-  bottom: 20px;
-  left: 20px;
-  right: 20px;
+  top: 68px;
+  left: 12px;
+  right: 12px;
+  max-height: calc(100% - 80px);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
   background: rgba(0, 0, 0, 0.9);
   color: #fff;
   padding: 15px;
@@ -160,3 +171,41 @@ body {
 #transportToggle:hover {
   background: #0052a3;
 }
+
+#controls > #keyboardOptions {
+  align-items: flex-start;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#keyboardOptions .dial-group,
+#octaveControls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+#keyCount {
+  color: #aaa;
+}
+
+#controls .button-row {
+  display: flex;
+  gap: 10px;
+}
+
+#controls .button-row button {
+  flex: 1;
+  padding: 8px;
+}
+
+#controls .dial-group {
+  flex-wrap: wrap;
+}
+
+#controls select {
+  max-width: 100%;
+}
+

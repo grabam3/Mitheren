@@ -8,6 +8,8 @@ export interface ROIBox {
   noteName: string;
   scaleDegree: number;
   lastTriggerTime: number;
+  /** Normalized sub-areas to ignore (e.g. black keys lying over a white key). */
+  excludes?: Array<{ x: number; y: number; w: number; h: number }>;
 }
 
 export interface MotionSettings {
@@ -82,6 +84,14 @@ export class MotionDetector {
   public deleteROI(id: number): void {
     this.roiBoxes.delete(id);
     this.motionCallbacks.delete(id);
+  }
+
+  /**
+   * Delete every ROI (used when switching layouts).
+   */
+  public clearROIs(): void {
+    this.roiBoxes.clear();
+    this.motionCallbacks.clear();
   }
 
   /**
@@ -227,11 +237,21 @@ export class MotionDetector {
     const w = Math.round(roi.w * canvasW);
     const h = Math.round(roi.h * canvasH);
 
+    const excludes = (roi.excludes ?? []).map((r) => ({
+      x0: Math.round(r.x * canvasW),
+      y0: Math.round(r.y * canvasH),
+      x1: Math.round((r.x + r.w) * canvasW),
+      y1: Math.round((r.y + r.h) * canvasH),
+    }));
+
     let sumDiff = 0;
     let pixelCount = 0;
 
-    for (let py = y; py < y + h && py < canvasH; py++) {
-      for (let px = x; px < x + w && px < canvasW; px++) {
+    for (let py = Math.max(0, y); py < y + h && py < canvasH; py++) {
+      for (let px = Math.max(0, x); px < x + w && px < canvasW; px++) {
+        if (excludes.length && excludes.some((e) => px >= e.x0 && px < e.x1 && py >= e.y0 && py < e.y1)) {
+          continue;
+        }
         const idx = py * canvasW + px;
         const diff = Math.abs(currentGray[idx] - prevGray[idx]);
         sumDiff += diff;

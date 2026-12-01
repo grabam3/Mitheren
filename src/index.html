@@ -18,8 +18,63 @@
     <button id="settingsToggle" aria-label="Settings" aria-expanded="false">&#9881;</button>
 
     <div id="controls" class="hidden">
-      <button id="startButton">Start</button>
-      <button id="roiToggleButton">Adjust ROIs</button>
+      <div class="button-row">
+        <button id="startButton">Start</button>
+        <button id="roiToggleButton">Adjust ROIs</button>
+      </div>
+
+      <div class="dial-group">
+        <label for="layoutSelect">ROI layout</label>
+        <select id="layoutSelect">
+          <option value="grid">Grid (C major, 8 boxes)</option>
+          <option value="keyboard">Piano keyboard</option>
+        </select>
+      </div>
+
+      <div id="keyboardOptions" class="hidden">
+        <div class="dial-group">
+          <label for="orientationSelect">Direction</label>
+          <select id="orientationSelect">
+            <option value="horizontal">Horizontal (keys side by side)</option>
+            <option value="sideways">Sideways (keys stacked, low notes at bottom)</option>
+          </select>
+        </div>
+
+        <div class="dial-group">
+          <label for="rangeModeSelect">Keys</label>
+          <select id="rangeModeSelect">
+            <option value="octaves">By octaves</option>
+            <option value="full">Full 88 keys (A0–C8)</option>
+          </select>
+          <span id="octaveControls">
+            <label for="startOctaveSelect">from C</label>
+            <select id="startOctaveSelect">
+              <option>1</option><option>2</option><option>3</option>
+              <option selected>4</option><option>5</option><option>6</option><option>7</option>
+            </select>
+            <label for="octaveCountSelect">octaves</label>
+            <select id="octaveCountSelect">
+              <option value="auto" selected>Auto (fit screen)</option>
+              <option>1</option><option>2</option><option>3</option><option>4</option>
+              <option>5</option><option>6</option><option>7</option>
+            </select>
+          </span>
+          <span id="keyCount"></span>
+        </div>
+
+        <div class="dial-group">
+          <label for="keyboardScaleDial">Width</label>
+          <input type="range" id="keyboardScaleDial" min="20" max="100" value="96" />
+          <span id="keyboardScaleValue">96%</span>
+        </div>
+
+        <div class="dial-group">
+          <label for="keyboardHeightDial">Height</label>
+          <input type="range" id="keyboardHeightDial" min="10" max="90" value="40" />
+          <span id="keyboardHeightValue">40%</span>
+          <button id="fitKeyboardButton">Fit to view</button>
+        </div>
+      </div>
 
       <div class="dial-group">
         <label>FPS</label>
@@ -40,7 +95,6 @@
       </div>
     </div>
   </div>
-
   <script type="module" src="./main.ts"></script>
 </body>
 </html>
